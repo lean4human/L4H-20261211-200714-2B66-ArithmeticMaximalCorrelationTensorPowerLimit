@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The local spaces $A$ and $B$ are arbitrary finite-dimensional complex Hilbert spaces. A state $\\omega_{AB}$ is a positive semidefinite operator of trace one on $A\\otimes B$. Its marginals are $\\omega_A=\\operatorname{Tr}_B(\\omega_{AB})$ and $\\omega_B=\\operatorname{Tr}_A(\\omega_{AB})$. States and marginals may be singular.",
+      "id": "bipartite-state",
+      "lean_fragment": "  ∃ (dA dB : ℕ) (rho : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    rho.PosSemidef ∧ rho.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its marginals are $\\omega_A=\\operatorname{Tr}_B(\\omega_{AB})$ and $\\omega_B=\\operatorname{Tr}_A(\\omega_{AB})$. States and marginals may be singular.",
+      "id": "partial-traces",
+      "lean_fragment": "      let marginalA : Matrix a a ℂ := Matrix.of (fun i j => ∑ k : b, rho (i, k) (j, k))\n      let marginalB : Matrix b b ℂ := Matrix.of (fun k l => ∑ i : a, rho (i, k) (i, l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a marginal state $\\tau$, put $J_{\\mathrm{AM},\\tau}(Z)=\\tfrac12(\\tau Z+Z\\tau)$. The coefficient $\\mu_{\\mathrm{AM}}(A:B)_\\omega$ is the maximum of",
+      "id": "arithmetic-mean",
+      "lean_fragment": "        (Xᴴ * ((1 / 2 : ℂ) • (marginalA * X + X * marginalA))).trace = 1 ∧\n        (Yᴴ * ((1 / 2 : ℂ) • (marginalB * Y + Y * marginalB))).trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a marginal state $\\tau$, put $J_{\\mathrm{AM},\\tau}(Z)=\\tfrac12(\\tau Z+Z\\tau)$. The coefficient $\\mu_{\\mathrm{AM}}(A:B)_\\omega$ is the maximum of\n$$\n\\left|\\operatorname{Tr}\\!\\left[(X\\otimes Y^\\ast)\\omega_{AB}\\right]\\right|\n$$\nover Hermitian operators $X$ on $A$ and $Y$ on $B$ satisfying\n$$\n\\operatorname{Tr}(\\omega_A X)=\\operatorname{Tr}(\\omega_B Y)=0,\\qquad\n\\operatorname{Tr}\\!\\left[X^\\ast J_{\\mathrm{AM},\\omega_A}(X)\\right]\n=\\operatorname{Tr}\\!\\left[Y^\\ast J_{\\mathrm{AM},\\omega_B}(Y)\\right]=1.\n$$",
+      "id": "hermitian-correlation",
+      "lean_fragment": "      sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n        X.IsHermitian ∧ Y.IsHermitian ∧\n        (marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0 ∧\n        (Xᴴ * ((1 / 2 : ℂ) • (marginalA * X + X * marginalA))).trace = 1 ∧\n        (Yᴴ * ((1 / 2 : ℂ) • (marginalB * Y + Y * marginalB))).trace = 1 ∧\n        r = ‖(Matrix.kroneckerMap (· * ·) X Yᴴ * rho).trace‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $\\mu_{\\mathrm{AM}}(A:B)_\\omega$ is the maximum of\n$$\n\\left|\\operatorname{Tr}\\!\\left[(X\\otimes Y^\\ast)\\omega_{AB}\\right]\\right|\n$$\nover Hermitian operators $X$ on $A$ and $Y$ on $B$ satisfying\n$$\n\\operatorname{Tr}(\\omega_A X)=\\operatorname{Tr}(\\omega_B Y)=0,\\qquad\n\\operatorname{Tr}\\!\\left[X^\\ast J_{\\mathrm{AM},\\omega_A}(X)\\right]\n=\\operatorname{Tr}\\!\\left[Y^\\ast J_{\\mathrm{AM},\\omega_B}(Y)\\right]=1.\n$$\nThe coefficient is zero if the feasible set is empty. Apply this same definition on the grouped local spaces for every tensor power.",
+      "id": "supremum-convention",
+      "lean_fragment": "      sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n        X.IsHermitian ∧ Y.IsHermitian ∧\n        (marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0 ∧\n        (Xᴴ * ((1 / 2 : ℂ) • (marginalA * X + X * marginalA))).trace = 1 ∧\n        (Yᴴ * ((1 / 2 : ℂ) • (marginalB * Y + Y * marginalB))).trace = 1 ∧\n        r = ‖(Matrix.kroneckerMap (· * ·) X Yᴴ * rho).trace‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite-dimensional bipartite quantum state $\\rho_{AB}$ such that\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1",
+      "id": "single-copy-strict-bound",
+      "lean_fragment": "  ∃ (dA dB : ℕ) (rho : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    rho.PosSemidef ∧ rho.trace = 1 ∧\n    arithmeticCorrelation (Fin dA) (Fin dB) rho < 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\nFor each positive integer $n$, group the first parties of the $n$ copies together and the second parties together.",
+      "id": "grouped-tensor-powers",
+      "lean_fragment": "      (fun n : ℕ =>\n        let rhoPower : Matrix ((Fin n → Fin dA) × (Fin n → Fin dB))\n            ((Fin n → Fin dA) × (Fin n → Fin dB)) ℂ :=\n          Matrix.of (fun i j => ∏ t : Fin n, rho (i.1 t, i.2 t) (j.1 t, j.2 t))\n        arithmeticCorrelation (Fin n → Fin dA) (Fin n → Fin dB) rhoPower)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite-dimensional bipartite quantum state $\\rho_{AB}$ such that\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\nFor each positive integer $n$, group the first parties of the $n$ copies together and the second parties together.",
+      "id": "existential-limit",
+      "lean_fragment": "  ∃ (dA dB : ℕ) (rho : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    rho.PosSemidef ∧ rho.trace = 1 ∧\n    arithmeticCorrelation (Fin dA) (Fin dB) rho < 1 ∧\n    Filter.Tendsto\n      (fun n : ℕ =>\n        let rhoPower : Matrix ((Fin n → Fin dA) × (Fin n → Fin dB))\n            ((Fin n → Fin dA) × (Fin n → Fin dB)) ℂ :=\n          Matrix.of (fun i j => ∏ t : Fin n, rho (i.1 t, i.2 t) (j.1 t, j.2 t))\n        arithmeticCorrelation (Fin n → Fin dA) (Fin n → Fin dB) rhoPower)\n      Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b631c653f9b319fd79b6268d5337b81bbc4909ec",
+  "reading": {
+    "en": {
+      "contribution": "The formal target preserves one existentially chosen state, the Hermitian arithmetic coefficient, and the limit over all its positive tensor powers after grouping the two local sides.",
+      "credit": "Ian George and Marco Tomamichel posed the question and established the tensor-power bound by the geometric coefficient of one copy. Trureturing proved that a geometric coefficient of one forces the arithmetic coefficient to be one. Its problem dossier combines these results to give the negative answer in prose.",
+      "motivation": "The authors ask whether many independent copies of a finite bipartite quantum state can have arithmetic maximal correlation tending to one when a single copy has arithmetic maximal correlation strictly below one.",
+      "statement": "Does there exist a finite-dimensional bipartite quantum state $\\rho_{AB}$ such that\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\nFor each positive integer $n$, group the first parties of the $n$ copies together and the second parties together.",
+      "title": "Tensor power limit of arithmetic quantum maximal correlation"
+    },
+    "zh": {
+      "contribution": "形式化目标保留同一个存在性见证，使用由厄米局部观测量定义的算术最大相关系数，并以重新分组后的全部正整数张量幂构成极限序列。",
+      "credit": "Ian George 与 Marco Tomamichel 提出第二问，并证明单份态的几何系数控制其张量幂的算术系数。Trureturing 证明几何系数等于一蕴含算术系数等于一，其题档结合这些结论给出第二问的书面否证。",
+      "motivation": "原作者考察单份有限维双体量子态的算术最大相关系数严格小于一时，同一状态的多份独立副本在按两方重组后，其算术最大相关系数能否趋于一。",
+      "statement": "是否存在有限维双体量子态 $\\rho_{AB}$，使得\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1\n\\qquad\\text{且}\\qquad\n\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\n对每个正整数 $n$，把同一状态的 $n$ 个副本中属于第一方的系统归为一组，属于第二方的系统归为另一组。",
+      "title": "算术量子最大相关系数的张量幂极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200714-2B66-ArithmeticMaximalCorrelationTensorPowerLimit",
+  "review_scope": {
+    "boundary_cases": "Empty local spaces cannot support a trace-one state. A one-dimensional factor has no centered unit observable. Singular states are allowed, and the zero-copy entry of the Lean sequence has no bearing on its limit.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asserts the existence of a state satisfying the strict inequality and convergence of its arithmetic tensor-power sequence to real one.",
+      "correspondence": "The dimensions index orthonormal bases. Entrywise products in the grouped tensor-product basis give the powers, and the natural-number filter at infinity recovers the source limit.",
+      "definitions": "The frozen definition uses the two partial traces, the arithmetic mean map, and the absolute joint trace over the centered, unit-normalized Hermitian pairs of Definition Twenty-Four.",
+      "hypotheses": "The chosen state is positive semidefinite with trace one on arbitrary finite complex local spaces. Singular states and marginals fall within the same quantifiers.",
+      "reviewer": "site-review-9MVL9btImKY5rn_s8fcb9GBnzqbh1LtXKc8NDFwiG7Y",
+      "scope": "The question is the second independently worded bullet in the original paper's conclusion. Its affirmative answer would imply an affirmative answer to the first bullet because of the paper's geometric bound.",
+      "source_statement": "The second bullet on page sixty-six asks whether one finite bipartite state has arithmetic maximal correlation strictly below one on one copy while its coefficient on the grouped tensor powers tends to one."
+    },
+    "dependencies": "The frozen target imports Mathlib and gives the needed definitions inline. Source correspondence uses the paper's finite-dimensional state conventions, its Definition Twenty-Four, and its second question in the conclusion.",
+    "domains": "Natural-number dimensions encode the arbitrary finite Hilbert spaces. States and local operators are complex matrices, coefficients are real, and copy numbers range over the natural numbers.",
+    "nonvacuity": "The state domain and the Hermitian feasible set are both realized for maximally mixed two-level local states. Their product gives coefficient zero and illustrates that the limit requirement is substantive.",
+    "preparer": "site-publication-b631c653f9b319fd79b6268d5337b81bbc4909ec",
+    "reviewer": "site-review-9MVL9btImKY5rn_s8fcb9GBnzqbh1LtXKc8NDFwiG7Y",
+    "source_sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0",
+    "target_digest": "38aba6151c919311d209b578e590355fa8995fc217dfa9bd5b3f091bbccdcedb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ian George",
+      "Marco Tomamichel"
+    ],
+    "locator": "Section Seven, Conclusion and Outlook, page sixty-six, second bullet",
+    "path": "README.md",
+    "prior_credit": "Ian George and Marco Tomamichel posed the question and proved the bound on the arithmetic coefficient of tensor powers used to resolve it. The Trureturing project proved the single-copy endpoint implication that completes the argument.",
+    "revision": "b631c653f9b319fd79b6268d5337b81bbc4909ec",
+    "sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0"
+  },
+  "source_digest": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0",
+  "sources": {
+    "README.md": {
+      "sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix MatrixOrder ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let arithmeticCorrelation :=\n    fun (a b : Type) [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n        (rho : Matrix (a × b) (a × b) ℂ) =>\n      let marginalA : Matrix a a ℂ := Matrix.of (fun i j => ∑ k : b, rho (i, k) (j, k))\n      let marginalB : Matrix b b ℂ := Matrix.of (fun k l => ∑ i : a, rho (i, k) (i, l))\n      sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n        X.IsHermitian ∧ Y.IsHermitian ∧\n        (marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0 ∧\n        (Xᴴ * ((1 / 2 : ℂ) • (marginalA * X + X * marginalA))).trace = 1 ∧\n        (Yᴴ * ((1 / 2 : ℂ) • (marginalB * Y + Y * marginalB))).trace = 1 ∧\n        r = ‖(Matrix.kroneckerMap (· * ·) X Yᴴ * rho).trace‖}\n  ∃ (dA dB : ℕ) (rho : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    rho.PosSemidef ∧ rho.trace = 1 ∧\n    arithmeticCorrelation (Fin dA) (Fin dB) rho < 1 ∧\n    Filter.Tendsto\n      (fun n : ℕ =>\n        let rhoPower : Matrix ((Fin n → Fin dA) × (Fin n → Fin dB))\n            ((Fin n → Fin dA) × (Fin n → Fin dB)) ℂ :=\n          Matrix.of (fun i j => ∏ t : Fin n, rho (i.1 t, i.2 t) (j.1 t, j.2 t))\n        arithmeticCorrelation (Fin n → Fin dA) (Fin n → Fin dB) rhoPower)\n      Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "38aba6151c919311d209b578e590355fa8995fc217dfa9bd5b3f091bbccdcedb"
+  },
+  "target_id": "proposition"
+}
