@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200714-2B66-ArithmeticMaximalCorrelationTensorPowerLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite-dimensional bipartite quantum state $\\rho_{AB}$ such that\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\nFor each positive integer $n$, group the first parties of the $n$ copies together and the second parties together.",
+          "title": "Tensor power limit of arithmetic quantum maximal correlation",
+          "value": "The question asks whether many independent copies of a state can make its arithmetic maximal correlation approach one when a single copy falls strictly below one."
+        },
+        "zh": {
+          "statement": "是否存在有限维双体量子态 $\\rho_{AB}$，使得\n$$\n\\mu_{\\mathrm{AM}}(A:B)_{\\rho}<1\n\\qquad\\text{且}\\qquad\n\\lim_{n\\to\\infty}\\mu_{\\mathrm{AM}}(A^{\\otimes n}:B^{\\otimes n})_{\\rho_{AB}^{\\otimes n}}=1?\n$$\n对每个正整数 $n$，把同一状态的 $n$ 个副本中属于第一方的系统归为一组，属于第二方的系统归为另一组。",
+          "title": "算术量子最大相关系数的张量幂极限",
+          "value": "此问考察同一状态的多份独立副本能否使算术最大相关系数趋近于一，而该状态的单份系数严格小于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ian George",
+          "Marco Tomamichel"
+        ],
+        "locator": "Section Seven, Conclusion and Outlook, page sixty-six, second bullet",
+        "path": "README.md",
+        "prior_credit": "Ian George and Marco Tomamichel posed the question and proved the bound on the arithmetic coefficient of tensor powers used to resolve it. The Trureturing project proved the single-copy endpoint implication that completes the argument.",
+        "revision": "b631c653f9b319fd79b6268d5337b81bbc4909ec",
+        "sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0"
+      },
+      "state": "preparing",
+      "target_digest": "38aba6151c919311d209b578e590355fa8995fc217dfa9bd5b3f091bbccdcedb"
+    }
+  }
 }
