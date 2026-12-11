@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular joint states and singular marginals remain in scope. If a dimension is zero, the joint trace is zero and cannot be one.",
+      "clause": "bipartite-state",
+      "conclusion": "The chosen state is the witness for both the single-copy inequality and the tensor-power limit appearing after the state conditions.",
+      "definitions": "Orthonormal bases identify the local Hilbert spaces with complex coordinates indexed by their dimensions and the joint operator with a matrix on the product.",
+      "dependencies": "Only the finite-dimensional state definition and its matrix representation are needed to match this existential quantifier.",
+      "hypotheses": "The same joint matrix must be positive semidefinite and have trace one. These are the two state conditions in the frozen original and Lean.",
+      "nonvacuity": "A pair of two-level spaces with the maximally mixed joint density matrix supplies an admissible state, independently of whether the question has a positive answer.",
+      "quantifiers": "The existence claim chooses both finite local dimensions and one joint complex state before any tensor exponent is introduced.",
+      "scope_and_credit": "George and Tomamichel pose the existence problem as the second bullet on page sixty-six. The Lean dimensions express their finite-dimensional setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues in a joint or local density matrix leave both finite partial trace sums well-defined.",
+      "clause": "partial-traces",
+      "conclusion": "The two outputs have the local matrix sizes and enter the centering and arithmetic normalization on the matching sides of the correlation definition.",
+      "definitions": "The first partial trace sums over the second index with the second-factor row and column equal. The second sums over the first index in the same way.",
+      "dependencies": "The partial trace formulas use finite matrix entry sums. Definition Twenty-Four evaluates the local constraints with these marginal states.",
+      "hypotheses": "The input is the selected joint density matrix or a grouped tensor power of it. The partial traces are defined by finite sums for every such matrix.",
+      "nonvacuity": "For a product of trace-one local states the indicated sums recover the corresponding two factors, so each marginal is determined by the correct side.",
+      "quantifiers": "For each input state the marginal on each side is determined by the state. The existential quantifier does not separately choose its marginals.",
+      "scope_and_credit": "The frozen manuscript and Lean use the marginals from the original coefficient definition for each copy number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arithmetic perspective gives the same half-sum on the nonnegative boundary. A zero pair of eigenvalues contributes zero.",
+      "clause": "arithmetic-mean",
+      "conclusion": "Both local unit constraints use the trace pairing of the conjugate transpose of the observable with this same arithmetic mean map.",
+      "definitions": "The arithmetic perspective in the source gives half the sum of the two eigenvalues. Summing over the spectral projections gives half the sum of left and right multiplication by the marginal.",
+      "dependencies": "The comparison uses the arithmetic mean function, the perspective convention, and the trace inner product from the source's second section.",
+      "hypotheses": "Each marginal is a density matrix. The arithmetic map is defined by multiplication and addition and applies at every rank.",
+      "nonvacuity": "For a maximally mixed two-level marginal the arithmetic map scales every observable by one half, and a diagonal observable with entries one and negative one has unit quadratic norm.",
+      "quantifiers": "The arithmetic map is evaluated for each local observable against the matching marginal of the input joint state.",
+      "scope_and_credit": "The mean operator comes from the original paper. The same arithmetic formula is present in the fixed definition accompanying the first-question endpoint result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular marginal can give a null direction for the arithmetic form. The unit constraints still select the normalized directions of the form.",
+      "clause": "hermitian-correlation",
+      "conclusion": "Each real value in the supremum is the absolute complex trace of the first observable tensored with the adjoint of the second, multiplied by the joint state.",
+      "definitions": "The two centering traces are the source's zero inner products with the identity. The two quadratic trace pairings are the matching arithmetic norms squared.",
+      "dependencies": "Proposition Seventeen converts the linear pairings to the stated centering traces. Definition Twenty-Four and Equation Fifty-Four specify the Hermitian optimization.",
+      "hypotheses": "Both observables are Hermitian, both local expectations are zero, and both arithmetic quadratic forms are one. The four equalities all hold for the same pair.",
+      "nonvacuity": "The diagonal observables with entries one and negative one on maximally mixed two-level marginals are centered and normalized. They yield a feasible value for a product state.",
+      "quantifiers": "At any fixed state, the coefficient ranges over one Hermitian observable on each side. The observables are chosen anew for each input state.",
+      "scope_and_credit": "This clause formalizes the Hermitian arithmetic coefficient used in the second bullet and credits the original coefficient definition to George and Tomamichel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one-dimensional local factor there is no centered unit observable on that factor. All positive tensor powers still have that factor of dimension one and coefficient zero.",
+      "clause": "supremum-convention",
+      "conclusion": "A nonempty set has an attained maximum, which equals its real supremum. The real supremum of the empty set is zero under the Lean convention.",
+      "definitions": "For trace-one positive inputs, support on the two marginal supports makes the objective insensitive to the null directions of the arithmetic forms. The centered unit spheres in the finite-dimensional quotient are compact when feasible.",
+      "dependencies": "Definition Twenty-Four supplies the maximum. Compactness uses finite dimension and the arithmetic form, and the empty case uses the real supremum convention.",
+      "hypotheses": "The supremum uses exactly the feasible normalized Hermitian pairs. The manuscript also specifies the value when that feasible set is empty.",
+      "nonvacuity": "For two maximally mixed two-level marginals the centered unit directions exist on both sides. The empty-set convention also defines the coefficient on valid one-dimensional states.",
+      "quantifiers": "For each input state the supremum is over all real values of the absolute joint trace arising from a pair satisfying the local conditions.",
+      "scope_and_credit": "The maximization belongs to the source. The frozen manuscript makes the zero value in the empty case explicit, consistently with the fixed endpoint dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state whose arithmetic coefficient equals one is excluded by the strict inequality even when every tensor power also has coefficient one.",
+      "clause": "single-copy-strict-bound",
+      "conclusion": "The paper asks for a state with single-copy arithmetic correlation strictly below one, and the Lean proposition uses the same strict comparison.",
+      "definitions": "The coefficient is computed using the defined arithmetic correlation on the two original local spaces applied to the one-copy density matrix.",
+      "dependencies": "The strict comparison comes directly from the source question and uses the arithmetic coefficient of Definition Twenty-Four.",
+      "hypotheses": "The inequality holds together with positive semidefiniteness and trace one. Its right-hand side is exactly real one.",
+      "nonvacuity": "A product state of two maximally mixed local states has zero coefficient because centering makes the joint trace factorize to zero.",
+      "quantifiers": "The strict inequality concerns the same existentially chosen joint state whose positive tensor powers appear in the limit clause.",
+      "scope_and_credit": "The first bullet also has this strict inequality, while the second bullet adds the limit clause on repeated copies of the chosen state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one copy the construction gives the original matrix up to relabeling. At zero copies Lean uses the scalar empty product, which disappears from the limit at infinity.",
+      "clause": "grouped-tensor-powers",
+      "conclusion": "The grouped matrix is evaluated with the same arithmetic coefficient on the two local tensor powers, producing the term in the source limit.",
+      "definitions": "A function from the copy index to one local basis labels that side's tensor-product basis. Each grouped matrix entry is the product of the paired entries from the original state.",
+      "dependencies": "The first sentence of the proof of Theorem Fifty-One uses the same grouping and labels the coefficient by the tensor power of the original joint state.",
+      "hypotheses": "The original matrix is positive semidefinite with trace one. Tensoring it and regrouping by the two sides preserves both properties.",
+      "nonvacuity": "The grouped state is defined for every positive integer and the one-copy term reproduces the coefficient from the strict inequality.",
+      "quantifiers": "Each positive integer gives one term in the sequence, and every term uses independent copies of the single joint state chosen before the sequence.",
+      "scope_and_credit": "The original question concerns repeated copies of one state and the source applies geometric tensorization to bound their arithmetic coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing the initial term leaves convergence unchanged. The limit uses the full positive tail and does not reduce to a subsequence.",
+      "clause": "existential-limit",
+      "conclusion": "The fixed proposition asks for existence with a true limit equal to one, preserving the question's positive direction and allowing a separate negation proof.",
+      "definitions": "Lean's atTop filter expresses natural-number divergence and the neighborhood filter at real one specifies the desired coefficient limit.",
+      "dependencies": "The precise existence and limit appear in the second bullet. The source's geometric bound and the team's endpoint result concern the later written negative answer.",
+      "hypotheses": "The same state satisfies the density conditions and the strict single-copy inequality. Convergence to one is conjoined with these conditions.",
+      "nonvacuity": "The sequence already exists for every admissible state. For a product state its positive-index coefficients are all zero, so the convergence requirement has genuine content.",
+      "quantifiers": "The dimensions and state are existentially bound outside the convergence test. The test ranges over the entire sequence indexed by natural numbers tending to infinity.",
+      "scope_and_credit": "The second bullet is separately stated by George and Tomamichel. The fixed endpoint theorem settles the first bullet and supplies one step of the dossier's argument for the second.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d31f6820db9c332044a396956634fe3ac04cdffddc1d5d94566e89b7a4c1681",
+  "repository": "lean4human/L4H-20261211-200714-2B66-ArithmeticMaximalCorrelationTensorPowerLimit",
+  "reviewer_operation": "site-review-9MVL9btImKY5rn_s8fcb9GBnzqbh1LtXKc8NDFwiG7Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for the existential witness, its two finite local spaces and density conditions, the marginal partial traces, the arithmetic mean and Hermitian feasible values defining the coefficient, and the strict one-copy inequality together with the full limit on positive grouped tensor powers of that same state. The real supremum realizes the manuscript convention in the empty case and the attained maximum in the feasible case. The initial zero-copy term is immaterial to convergence. The source locates the question as the second bullet on page sixty-six.",
+  "source_digest": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0",
+  "target_id": "proposition"
+}
