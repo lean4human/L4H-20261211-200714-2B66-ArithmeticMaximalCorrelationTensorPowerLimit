@@ -24,6 +24,30 @@
           "value": "此问考察同一状态的多份独立副本能否使算术最大相关系数趋近于一，而该状态的单份系数严格小于一。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty local spaces cannot support a trace-one state. A one-dimensional factor has no centered unit observable. Singular states are allowed, and the zero-copy entry of the Lean sequence has no bearing on its limit.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asserts the existence of a state satisfying the strict inequality and convergence of its arithmetic tensor-power sequence to real one.",
+          "correspondence": "The dimensions index orthonormal bases. Entrywise products in the grouped tensor-product basis give the powers, and the natural-number filter at infinity recovers the source limit.",
+          "definitions": "The frozen definition uses the two partial traces, the arithmetic mean map, and the absolute joint trace over the centered, unit-normalized Hermitian pairs of Definition Twenty-Four.",
+          "hypotheses": "The chosen state is positive semidefinite with trace one on arbitrary finite complex local spaces. Singular states and marginals fall within the same quantifiers.",
+          "reviewer": "site-review-9MVL9btImKY5rn_s8fcb9GBnzqbh1LtXKc8NDFwiG7Y",
+          "scope": "The question is the second independently worded bullet in the original paper's conclusion. Its affirmative answer would imply an affirmative answer to the first bullet because of the paper's geometric bound.",
+          "source_statement": "The second bullet on page sixty-six asks whether one finite bipartite state has arithmetic maximal correlation strictly below one on one copy while its coefficient on the grouped tensor powers tends to one."
+        },
+        "dependencies": "The frozen target imports Mathlib and gives the needed definitions inline. Source correspondence uses the paper's finite-dimensional state conventions, its Definition Twenty-Four, and its second question in the conclusion.",
+        "domains": "Natural-number dimensions encode the arbitrary finite Hilbert spaces. States and local operators are complex matrices, coefficients are real, and copy numbers range over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "43aec458a3e77d0c457795221cca9bce1d603bf8d00f603a2db12aa82fa65549",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d31f6820db9c332044a396956634fe3ac04cdffddc1d5d94566e89b7a4c1681"
+        },
+        "nonvacuity": "The state domain and the Hermitian feasible set are both realized for maximally mixed two-level local states. Their product gives coefficient zero and illustrates that the limit requirement is substantive.",
+        "preparer": "site-publication-b631c653f9b319fd79b6268d5337b81bbc4909ec",
+        "reviewer": "site-review-9MVL9btImKY5rn_s8fcb9GBnzqbh1LtXKc8NDFwiG7Y",
+        "source_sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0",
+        "target_digest": "38aba6151c919311d209b578e590355fa8995fc217dfa9bd5b3f091bbccdcedb"
+      },
       "source": {
         "authors": [
           "Ian George",
@@ -35,7 +59,7 @@
         "revision": "b631c653f9b319fd79b6268d5337b81bbc4909ec",
         "sha256": "dfd743fad5f501f840162a8b0a0ab766b4b00e7b792783998ca158c706aab6c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38aba6151c919311d209b578e590355fa8995fc217dfa9bd5b3f091bbccdcedb"
     }
   }
